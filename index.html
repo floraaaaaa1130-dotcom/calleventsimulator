@@ -303,7 +303,11 @@
       {id:'q51',q:'나를 다른 사람에게 소개해야 한다면 뭐라고 할 거야?'},
       {id:'q52',q:'내가 {fanTitle} {fanSibling}이라면 소개시켜주고 싶은 멤버는 누구야?'},
       {id:'q53',q:'어... 저 멤버 잘못 연결된 것 같아요'},
-      {id:'q54',q:'우리가 사귄다면 해보고 싶은 데이트는 뭐야?'}
+      {id:'q54',q:'우리가 사귄다면 해보고 싶은 데이트는 뭐야?'},
+      {id:'q55',q:'올해는 {fanTitle}한테 어떤 한 해였어?'},
+      {id:'q56',q:'내년에 이루고 싶은 목표 있어?'},
+      {id:'q57',q:'지금 제일 먹고 싶은 음식 뭐야?'},
+      {id:'q58',q:'나랑 하루 데이트 하면 얼마까지 쓸 수 있어?ㅎㅎ'}
     ];
     const spicyQuestions=[
       {id:'s01',q:'나 오늘 번호 따였어 ㅎㅎ',spicy:true},
@@ -344,7 +348,7 @@
 {id:'s36',q:'나한테 어떤 아이돌로 남고 싶어?',spicy:true},
 {id:'s37',q:'언제부터 이렇게 예뻤어?ㅎㅎ',spicy:true},
 {id:'s38',q:'뭐 먹고 이렇게 귀여운 거야?',spicy:true},
-{id:'s39',q:'`"잠깐만요 저 {fanTitle}(이)랑 얘기하고 있잖아요"` 해줘 ㅎㅎ',spicy:true}
+{id:'s39',q:'"잠깐만요 저 {fanTitle}(이)랑 얘기하고 있잖아요" 해줘 ㅎㅎ',spicy:true}
     ];
     let customQuestions=JSON.parse(localStorage.getItem('fcs_custom')||'[]').map(({lv,cat,...question})=>question);
     let favorites=new Set(JSON.parse(localStorage.getItem('fcs_favs')||'[]'));
