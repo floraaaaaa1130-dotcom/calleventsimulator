@@ -258,7 +258,7 @@
     const questions=[
       {id:'q01',q:'오늘 TMI 하나만 알려주라'},
       {id:'q02',q:'요즘 가장 많이 듣는 노래는?'},
-      {id:'q03',q:'나 좋아하는 만큼 애교 부려줘.'},
+      {id:'q03',q:'나 좋아하는 만큼 애교 부려줘~'},
       {id:'q04',q:'요즘 가장 행복한 순간은 언제야?'},
       {id:'q05',q:'오늘 저메추 해줘~'},
       {id:'q06',q:'요즘 푹 빠져있는 거 있어?'},
@@ -271,7 +271,7 @@
       {id:'q13',q:'나 {fanTitle} 때문에 눈이 너무 높아져서 연애를 못 하는데 책임져줄 거야?'},
       {id:'q14',q:'나 기억해?'},
       {id:'q15',q:'{fanTitle}(이)가 생각하기에 나는 어떤 사람 같아?'},
-      {id:'q16',q:'사랑해 로 3행시 해줘~'},
+      {id:'q16',q:'"사랑해"로 3행시 해줘~'},
       {id:'q17',q:'다섯 살의 나 vs 나 다섯 명 누구랑 살래?'},
       {id:'q18',q:'나랑 결혼할 만한 멤버 한 명 추천해 줘'},
       {id:'q19',q:'내가 {fanTitle} 침대에 엽떡 쏟으면 어떡할 거야?'},
@@ -364,14 +364,13 @@
 {id:'s35',q:'나 괴롭히는 사람한테 한 마디 해주라',spicy:true},
 {id:'s36',q:'나한테 어떤 아이돌로 남고 싶어?',spicy:true},
 {id:'s37',q:'언제부터 이렇게 예뻤어?ㅎㅎ',spicy:true},
-{id:'s38',q:'뭐 먹고 이렇게 귀여운 거야?',spicy:true},
-{id:'s39',q:'"잠깐만요 저 {fanTitle}(이)랑 얘기하고 있잖아요" 해줘 ㅎㅎ',spicy:true}
+{id:'s38',q:'뭐 먹고 이렇게 귀여운 거야?',spicy:true}
     ];
     let customQuestions=JSON.parse(localStorage.getItem('fcs_custom')||'[]').map(({lv,cat,...question})=>question);
     let favorites=new Set(JSON.parse(localStorage.getItem('fcs_favs')||'[]'));
     let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"","callname":""}');
     settings={nickname:'',callname:'',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
-    delete settings.idolCallname; // 구버전의 '아이돌을 부르는 호칭' 설정 제거
+    delete settings.idolCallname;
     let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,selectedMode='easy';
     let countdownSeconds=Math.min(60,Math.max(1,parseInt(localStorage.getItem('fcs_countdown_seconds')||'7',10)||7));
     let selfViewMode='camera',selfImageUrl=null;
@@ -384,7 +383,7 @@
     function setCountdownSeconds(value){
       const seconds=Number(value);
       if(!Number.isInteger(seconds)||seconds<1||seconds>60){
-        showToast('카운트다운은 1~60초 사이의 정수로 설정해 주세요.');
+        showToast('카운트다운은 1~60초 사이의 정수로 설정.');
       }else{
         countdownSeconds=seconds;
         localStorage.setItem('fcs_countdown_seconds',String(countdownSeconds));
@@ -416,14 +415,11 @@
       const nickname = settings.nickname || '팬';
       const callname = settings.callname || nickname;
 
-      // 연인·배우자 표현: 상대 역할인 아이돌과 팬 각각의 성별을 기준으로 계산
       const idolPartner = idol === 'male' ? '여자친구' : fan === 'female' ? '남자친구' : '연인';
       const idolSpouse = idol === 'male' ? '남편' : idol === 'female' ? '아내' : '배우자';
       const fanPartner = fan === 'male' ? '남자친구' : fan === 'female' ? '여자친구' : '연인';
       const fanSpouse = fan === 'male' ? '남편' : fan === 'female' ? '아내' : '배우자';
 
-      // 아이돌이 팬을 부르는 호칭만 계산한다.
-      // 팬이 연상인 경우에만 누나/형/언니/오빠가 적용된다.
       let fanTitle = callname;
       if (age === 'younger') {
         if (idol === 'male' && fan === 'female') fanTitle = '누나';
@@ -432,7 +428,6 @@
         else if (idol === 'female' && fan === 'male') fanTitle = '오빠';
       }
 
-      // 팬이 아이돌의 형제자매라면 어떤 관계인지 계산
       let fanSibling = '동생';
       if (age === 'older') {
         fanSibling = fanTitle !== callname ? fanTitle : '형제자매';
@@ -444,7 +439,6 @@
         fanSibling = fan === 'male' ? '여동생' : fan === 'female' ? '남동생' : '동생';
       }
 
-      // 팬이 아이돌에게 원하는 호칭을 요청하는 질문
       const lastChar = Array.from(callname).pop() || '';
       const lastCode = lastChar.charCodeAt(0);
       const hasFinalConsonant = lastCode >= 0xAC00 && lastCode <= 0xD7A3 && (lastCode - 0xAC00) % 28 !== 0;
@@ -474,7 +468,6 @@
     lastCode <= 0xD7A3 &&
     (lastCode - 0xAC00) % 28 !== 0;
 
-  // {fanTitle} 바로 뒤의 괄호형 조사만 받침 여부에 따라 치환한다.
   const questionWithParticles = String(text || '')
     .replace(/\{fanTitle\}\(이\)가/g, fanTitle + (hasFinalConsonant ? '이' : '가'))
     .replace(/\{fanTitle\}\(을\)를/g, fanTitle + (hasFinalConsonant ? '을' : '를'))
