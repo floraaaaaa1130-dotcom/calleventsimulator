@@ -97,8 +97,8 @@
       <section class="view" id="view-setup">
         <div class="view-header"><div><div class="eyebrow">SOLO FAN CALL</div><h2>영통 준비하기</h2><p class="muted">커스텀해 보세요♡</p></div><span class="pill green">STEP 01 / 03</span></div>
         <div class="card">
-          <div class="card-title">01. 나의 이름</div><label class="field-label" for="nickname">이름 또는 예명</label><input class="input" id="nickname" maxlength="20" placeholder="예: 애기" value="공주" />
-          <label class="field-label" for="callname">(내가 동갑/연하일 경우) 팬에게 불리고 싶은 애칭</label><input class="input" id="callname" maxlength="24" placeholder="예: 공주야" value="공주야" />
+          <div class="card-title">01. 나의 이름</div><label class="field-label" for="nickname">이름 또는 예명</label><input class="input" id="nickname" maxlength="20" />
+          <label class="field-label" for="callname">(내가 동갑/연하일 경우) 팬에게 불리고 싶은 애칭</label><input class="input" id="callname" maxlength="24" />
           <div style="height:1px;background:#252c35;margin:17px 0 13px"></div>
           <div class="card-title">성별 및 관계 설정</div>
           <label class="field-label" for="idolGender">팬의 성별</label>
@@ -369,8 +369,8 @@
     ];
     let customQuestions=JSON.parse(localStorage.getItem('fcs_custom')||'[]').map(({lv,cat,...question})=>question);
     let favorites=new Set(JSON.parse(localStorage.getItem('fcs_favs')||'[]'));
-    let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"공주","callname":"공주야"}');
-    settings={nickname:'공주',callname:'공주야',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
+    let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"","callname":""}');
+    settings={nickname:'',callname:'',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
     delete settings.idolCallname; // 구버전의 '아이돌을 부르는 호칭' 설정 제거
     let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,selectedMode='easy';
     let countdownSeconds=Math.min(60,Math.max(1,parseInt(localStorage.getItem('fcs_countdown_seconds')||'7',10)||7));
@@ -685,7 +685,7 @@
     $('partyCountdownSeconds').onchange=e=>setCountdownSeconds(e.target.value);
     setCountdownSeconds(countdownSeconds);
     // Restore local user preferences.
-    $('nickname').value=settings.nickname||'입력하세요.';$('callname').value=settings.callname||'입력하세요.';$('idolGender').value=settings.idolGender||'unspecified';$('fanGender').value=settings.fanGender||'unspecified';$('ageRelation').value=settings.ageRelation||'unspecified';
+    $('nickname').value=settings.nickname||'';$('callname').value=settings.callname||'';$('idolGender').value=settings.idolGender||'unspecified';$('fanGender').value=settings.fanGender||'unspecified';$('ageRelation').value=settings.ageRelation||'unspecified';
     window.addEventListener('beforeunload',()=>{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());if(recordUrl)URL.revokeObjectURL(recordUrl);if(selfImageUrl)URL.revokeObjectURL(selfImageUrl)});
   })();
   </script>
