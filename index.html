@@ -81,7 +81,7 @@
         <div class="hero">
           <div class="eyebrow">THE FAN CALL EXPERIENCE</div>
           <h1>주어진 시간은 <br><span>90초</span>, 준비됐나요?</h1>
-          <p>야, 너두 할 수 있겠어 아이돌?/</p>
+          <p>야, 너두 할 수 있겠어 아이돌?</p>
         </div>
         <div class="hero-art"><div class="art-orb"></div></div>
         <div class="section-title">어떻게 연습할까?</div>
@@ -150,9 +150,8 @@
           <div class="card-title">04. 플레이 모드 선택</div>
           <div class="grid2" style="margin-top:12px">
             <button class="choice selected" data-mode="easy"><span class="pill green">EASY</span><strong>이지 모드</strong><span class="big">90초</span><small>90초 안에 자유롭게 답변 후 다음 질문</small></button>
-            <button class="choice" data-mode="hard"><span class="pill red">HARD</span><strong>하드 모드</strong><span class="big">6초</span><small>질문마다 6초 카운트다운</small></button>
+            <button class="choice" data-mode="hard"><span class="pill red">HARD</span><strong>하드 모드</strong><span class="big">7초</span><small>질문마다 7초 카운트다운</small></button>
           </div>
-          <div class="status-row"><div><div class="status-name">매운맛 질문 포함</div><div class="status-sub">곤란하거나 당황스러운 질문을 포함합니다.</div></div><button class="toggle" id="spicyToggle" aria-pressed="false"></button></div>
           <div class="status-row"><div><div class="status-name">녹화 기능 사용</div><div class="status-sub">내 얼굴, 마이크, 질문이 표시된 화면을 녹화합니다.</div></div><button class="toggle on" id="recordToggle" aria-pressed="true"></button></div>
           <label class="status-row" style="align-items:flex-start;cursor:pointer"><input type="checkbox" id="recordConsent" checked style="accent-color:var(--green);margin-top:2px"><span class="helper">녹화 기능을 켜면 내 카메라 영상과 마이크 음성, 시뮬레이터 화면이 함께 녹화되는 것에 동의합니다. 녹화본은 이 브라우저 안에서만 처리되며 직접 다운로드할 수 있습니다.</span></label>
         </div>
@@ -163,8 +162,7 @@
       <section class="view" id="view-party">
         <div class="view-header"><div><div class="eyebrow">PARTY MODE</div><h2>친구와 팬싸하기</h2><p class="muted">뒤풀이 잼컨으로 추천합니다.</p></div><span class="pill">OFFLINE</span></div>
         <div class="card">
-          <div class="status-row"><div><div class="status-name">6초 순발력 모드</div><div class="status-sub">카드를 뽑고 6초 안에 답변하기</div></div><button class="toggle" id="partyTimerToggle" aria-pressed="false"></button></div>
-          <div class="status-row"><div><div class="status-name">매운맛 질문 포함</div><div class="status-sub">곤란한 질문도 카드에 포함합니다.</div></div><button class="toggle" id="partySpicyToggle" aria-pressed="false"></button></div>
+          <div class="status-row"><div><div class="status-name">7초 순발력 모드</div><div class="status-sub">카드를 뽑고 7초 안에 답변하기</div></div><button class="toggle" id="partyTimerToggle" aria-pressed="false"></button></div>
         </div>
         <div class="card" style="text-align:center;padding:22px 17px">
           <div class="pill amber" id="partyDifficulty">QUESTION CARD</div>
@@ -333,7 +331,7 @@
     let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"공주","callname":"공주야"}');
     settings={nickname:'공주',callname:'공주야',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
     delete settings.idolCallname; // 구버전의 '아이돌을 부르는 호칭' 설정 제거
-    let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,spicyOn=false,selectedMode='easy';
+    let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,selectedMode='easy';
     let selfViewMode='camera',selfImageUrl=null;
     let audioCtx=null,analyser=null,micSource=null,meterRAF=null;
     let roundQuestions=[],roundResults=[],questionIndex=0,roundStart=0,roundTimer=null,hardTimer=null,hardStart=0,hardRAF=null,hardStarted=false,roundActive=false,roundMode='easy',remaining=90,recording=null,recordChunks=[],recordBlob=null,recordUrl=null,recordMime='',canvasCtx=null,drawRAF=null,toastTimer=null;
@@ -350,7 +348,9 @@
       window.scrollTo(0,0);
     }
     function allQuestions(){return [...questions,...spicyQuestions,...customQuestions]}
-    function getPool(includeSpicy){let pool=[...questions,...customQuestions];if(includeSpicy)pool=pool.concat(spicyQuestions);return pool}
+    function getPool(){
+  return [...questions,...spicyQuestions,...customQuestions];
+}
     function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
     function openSetup(){switchView('setup');$('nickname').value=settings.nickname||'';$('callname').value=settings.callname||'';$('idolGender').value=settings.idolGender||'unspecified';$('fanGender').value=settings.fanGender||'unspecified';$('ageRelation').value=settings.ageRelation||'unspecified';}
     function relationshipTerms() {
@@ -381,11 +381,11 @@
       if (age === 'older') {
         fanSibling = fanTitle !== callname ? fanTitle : '형제자매';
       } else if (age === 'younger') {
-        fanSibling = fan === 'male' ? '남동생' : fan === 'female' ? '여동생' : '동생';
+        fanSibling = fan === 'male' ? '여동생' : fan === 'female' ? '남동생' : '동생';
       } else if (age === 'same') {
         fanSibling = '친구';
       } else {
-        fanSibling = fan === 'male' ? '남동생' : fan === 'female' ? '여동생' : '동생';
+        fanSibling = fan === 'male' ? '여동생' : fan === 'female' ? '남동생' : '동생';
       }
 
       // 팬이 아이돌에게 원하는 호칭을 요청하는 질문
@@ -496,7 +496,7 @@
     function updateSettings(){settings.nickname=$('nickname').value.trim()||'팬';settings.callname=$('callname').value.trim()||settings.nickname;settings.idolGender=$('idolGender').value;settings.fanGender=$('fanGender').value;settings.ageRelation=$('ageRelation').value;localStorage.setItem('fcs_settings',JSON.stringify(settings))}
     function chooseMode(mode){selectedMode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===mode))}
     function startRound(){
-      updateSettings();roundMode=selectedMode;const pool=getPool(spicyOn);if(selfViewMode==='image'&&!selfImageUrl){showToast('내 화면에 표시할 사진을 먼저 선택해 주세요.');return}if(!pool.length){showToast('선택한 질문이 없어요.');return}
+      updateSettings();roundMode=selectedMode;const pool=getPool();if(selfViewMode==='image'&&!selfImageUrl){showToast('내 화면에 표시할 사진을 먼저 선택해 주세요.');return}if(!pool.length){showToast('선택한 질문이 없어요.');return}
       if($('recordToggle').classList.contains('on')&&!$('recordConsent').checked){showToast('녹화 동의를 확인해 주세요.');return}
       roundQuestions=shuffle(pool).slice(0,Math.min(40,pool.length));roundResults=[];questionIndex=0;remaining=90;roundStart=Date.now();lastRecordId=roundStart.toString();roundActive=true;hardStarted=false;recordBlob=null;recordChunks=[];if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null;}
       $('callScreen').classList.add('show');$('callEnding').classList.remove('show');$('callPhoto').classList.toggle('hidden',!idolImage);if(idolImage)$('callPhoto').src=idolImage;
@@ -520,7 +520,7 @@
         el.style.fontSize=`${Math.max(11.5,size)}px`;
       });
     }
-    function showQuestion(){if(!roundActive)return;if(questionIndex>=roundQuestions.length){roundQuestions=roundQuestions.concat(shuffle(getPool(spicyOn).filter(q=>!roundQuestions.some(x=>x.id===q.id))).slice(0,15));if(questionIndex>=roundQuestions.length){finishRound();return}}
+    function showQuestion(){if(!roundActive)return;if(questionIndex>=roundQuestions.length){roundQuestions=roundQuestions.concat(shuffle(getPool().filter(q=>!roundQuestions.some(x=>x.id===q.id))).slice(0,15));if(questionIndex>=roundQuestions.length){finishRound();return}}
       const q=roundQuestions[questionIndex];hardStarted=false;setCallQuestion(personalizeQuestion(q.q));$('hardCount').classList.toggle('hidden',roundMode!=='hard');
       if(roundMode==='hard')startHardClock();else clearHardClock();
       drawCanvasOnce();
@@ -529,7 +529,7 @@
     function hardTick(t){
       if(!roundActive||hardStarted||roundMode!=='hard')return;
       const elapsed=(t-hardStart)/1000;
-      const left=Math.max(0,6-elapsed);
+      const left=Math.max(0,7-elapsed);
       $('hardSeconds').textContent=left.toFixed(1)+'초';
       $('hardProgress').style.transform=`scaleX(${left/6})`;
       if(left<=0){timeoutHardQuestion();return}
@@ -595,8 +595,8 @@
     async function loadClip(id){try{const db=await openDB();return await new Promise((resolve,reject)=>{const tx=db.transaction('clips','readonly');const req=tx.objectStore('clips').get(id);req.onsuccess=()=>resolve(req.result?.blob||null);req.onerror=()=>reject(req.error)})}catch(e){return null}}
     function renderRecords(){const list=JSON.parse(localStorage.getItem('fcs_records')||'[]');if(!list.length){$('recordsList').innerHTML='<div class="card empty">아직 영통 기록이 없어요.<br>첫 번째 팬싸를 시작해 보세요!</div><button class="btn primary full" id="recordStart">영통 시작하기</button>';$('recordStart').onclick=openSetup;return}$('recordsList').innerHTML=list.map(r=>`<div class="record-card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill ${r.mode==='hard'?'red':'green'}">${r.mode==='hard'?'HARD':'EASY'}</span><span class="helper">${escapeHTML(r.date)}</span></div><div style="display:flex;justify-content:space-between;align-items:end;margin-top:13px"><div><div style="font-size:22px;font-weight:900">${r.answered}/${r.total} <span style="font-size:11px;color:var(--muted);font-weight:500">답변 완료</span></div><div class="helper">응답률 ${r.percent}% · ${r.duration}초</div></div><button class="btn small dark" data-record="${r.id}">녹화 보기</button></div></div>`).join('');document.querySelectorAll('[data-record]').forEach(b=>b.onclick=async()=>{const blob=await loadClip(b.dataset.record);if(!blob){showToast('저장된 녹화본을 찾지 못했어요.');return}recordBlob=blob;if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);openModal(`<h3>영통 녹화본</h3><video id="modalVideo" class="record-player" controls playsinline></video><div class="modal-actions"><button class="btn dark" id="modalClose" style="flex:1">닫기</button><button class="btn primary" id="modalDownload" style="flex:1">저장하기</button></div>`);$('modalVideo').src=recordUrl;$('modalClose').onclick=closeModal;$('modalDownload').onclick=()=>downloadBlob(blob,'fan-call-recording.'+(blob.type.includes('mp4')?'mp4':'webm'))})}
     function renderLibrary(){const term=$('searchQuestions').value.trim().toLowerCase();let pool=allQuestions();if(term)pool=pool.filter(q=>personalizeQuestion(q.q).toLowerCase().includes(term));$('questionList').innerHTML=pool.length?pool.map(q=>`<div class="question-row"><div class="question-meta"><button class="heart ${favorites.has(q.id)?'on':''}" data-fav="${q.id}" aria-label="즐겨찾기">${favorites.has(q.id)?'♥':'♡'}</button></div><div class="question-text">${escapeHTML(personalizeQuestion(q.q))}</div></div>`).join(''):'<div class="empty">검색어와 일치하는 질문이 없어요.</div>';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favorites.has(id)?favorites.delete(id):favorites.add(id);localStorage.setItem('fcs_favs',JSON.stringify([...favorites]));renderLibrary()})}
-    function addCustomQuestion(){openModal(`<h3>나만의 질문 추가</h3><p class="muted">질문은 내 브라우저에 개인 질문으로 저장돼요. {nickname}, {callname}, {fanTitle}, {fanPartner}, {fanSpouse}, {fanSibling}을 넣으면 설정에 맞게 바뀌어요.</p><label class="field-label">질문 내용</label><textarea class="textarea" id="newQuestionText" maxlength="120" placeholder="예: 나 오늘 어떤 것 같아?"></textarea><div class="modal-actions"><button class="btn dark" id="newQuestionCancel" style="flex:1">취소</button><button class="btn primary" id="newQuestionSave" style="flex:1">저장하기</button></div>`);$('newQuestionCancel').onclick=closeModal;$('newQuestionSave').onclick=()=>{const q=$('newQuestionText').value.trim();if(q.length<3){showToast('질문을 3글자 이상 입력해 주세요.');return}customQuestions.unshift({id:'u'+Date.now(),q});localStorage.setItem('fcs_custom',JSON.stringify(customQuestions));closeModal();renderLibrary();showToast('나만의 질문을 저장했어요!')}}
-    function drawParty(){clearInterval(partyCountdownTimer);const pool=getPool($('partySpicyToggle').classList.contains('on')).filter(q=>!partyUsed.includes(q.id));if(!pool.length){partyUsed=[];showToast('질문을 한 바퀴 다 뽑았어요. 다시 섞을게요!');return drawParty()}partyCurrent=shuffle(pool)[0];partyUsed.push(partyCurrent.id);partyRound++;partyStarted=false;partyExpired=false;$('partyDifficulty').textContent='QUESTION CARD';$('partyCategory').textContent='랜덤 질문';$('partyQuestion').textContent=personalizeQuestion(partyCurrent.q);$('partyAnswered').disabled=false;$('partyAnswered').textContent=$('partyTimerToggle').classList.contains('on')?'답변 시작 (6초)':'답변 완료';$('partyHint').textContent=$('partyTimerToggle').classList.contains('on')?'6초 안에 답변을 시작해 봐!':'팬 역할은 질문하고 아이돌 역할은 자유롭게 답변해 봐요.';$('partyRound').textContent=`ROUND ${partyRound} · 답변 완료 ${partyDone}`;if($('partyTimerToggle').classList.contains('on')){partyCountdown=5;partyCountdownTimer=setInterval(()=>{partyCountdown=Math.max(0,partyCountdown-.1);$('partyHint').textContent=`답변 시작까지 ${partyCountdown.toFixed(1)}초`;if(partyCountdown<=0){clearInterval(partyCountdownTimer);partyExpired=true;$('partyAnswered').disabled=true;$('partyAnswered').textContent='시간 초과';$('partyHint').textContent='시간 초과! 다음 질문 카드를 뽑아 봐요.'}},100)}}
+    function addCustomQuestion(){openModal(`<h3>나만의 질문 추가</h3><p class="muted">질문은 내 브라우저에 개인 질문으로 저장돼요.</p><label class="field-label">질문 내용</label><textarea class="textarea" id="newQuestionText" maxlength="120" placeholder="예: 나 오늘 어떤 것 같아?"></textarea><div class="modal-actions"><button class="btn dark" id="newQuestionCancel" style="flex:1">취소</button><button class="btn primary" id="newQuestionSave" style="flex:1">저장하기</button></div>`);$('newQuestionCancel').onclick=closeModal;$('newQuestionSave').onclick=()=>{const q=$('newQuestionText').value.trim();if(q.length<3){showToast('질문을 3글자 이상 입력해 주세요.');return}customQuestions.unshift({id:'u'+Date.now(),q});localStorage.setItem('fcs_custom',JSON.stringify(customQuestions));closeModal();renderLibrary();showToast('나만의 질문을 저장했어요!')}}
+    function drawParty(){clearInterval(partyCountdownTimer);const pool=getPool().filter(q=>!partyUsed.includes(q.id));if(!pool.length){partyUsed=[];showToast('질문을 한 바퀴 다 뽑았어요. 다시 섞을게요!');return drawParty()}partyCurrent=shuffle(pool)[0];partyUsed.push(partyCurrent.id);partyRound++;partyStarted=false;partyExpired=false;$('partyDifficulty').textContent='QUESTION CARD';$('partyCategory').textContent='랜덤 질문';$('partyQuestion').textContent=personalizeQuestion(partyCurrent.q);$('partyAnswered').disabled=false;$('partyAnswered').textContent=$('partyTimerToggle').classList.contains('on')?'답변 시작 (7초)':'답변 완료';$('partyHint').textContent=$('partyTimerToggle').classList.contains('on')?'7초 안에 답변을 시작해 봐!':'팬 역할은 질문하고 아이돌 역할은 자유롭게 답변해 봐요.';$('partyRound').textContent=`ROUND ${partyRound} · 답변 완료 ${partyDone}`;if($('partyTimerToggle').classList.contains('on')){partyCountdown=5;partyCountdownTimer=setInterval(()=>{partyCountdown=Math.max(0,partyCountdown-.1);$('partyHint').textContent=`답변 시작까지 ${partyCountdown.toFixed(1)}초`;if(partyCountdown<=0){clearInterval(partyCountdownTimer);partyExpired=true;$('partyAnswered').disabled=true;$('partyAnswered').textContent='시간 초과';$('partyHint').textContent='시간 초과! 다음 질문 카드를 뽑아 봐요.'}},100)}}
     function partyResult(){if(!partyCurrent){showToast('먼저 질문 카드를 뽑아 주세요.');return}if($('partyTimerToggle').classList.contains('on')&&!partyStarted){if(partyExpired)return;partyStarted=true;clearInterval(partyCountdownTimer);$('partyAnswered').textContent='답변 완료';$('partyHint').textContent='답변을 마치고 버튼을 한 번 더 눌러 줘요.';return}partyDone++;$('partyRound').textContent=`ROUND ${partyRound} · 답변 완료 ${partyDone}`;drawParty()}
     function openModal(html){$('modalContent').innerHTML=html;$('modal').classList.add('show')}
     function closeModal(){$('modal').classList.remove('show')}
@@ -608,16 +608,16 @@
     $('cameraToggle').onclick=()=>cameraOn?stopKind('camera'):ensureMedia('camera');$('micToggle').onclick=()=>micOn?stopKind('mic'):ensureMedia('mic');
     $('chooseSelfImage').onclick=()=>$('selfImageFile').click();$('selfImageFile').onchange=e=>{if(e.target.files&&e.target.files[0])setSelfImage(e.target.files[0]);e.target.value=''};$('clearSelfImage').onclick=clearSelfImage;
     document.querySelectorAll('[data-self-view]').forEach(b=>b.onclick=()=>chooseSelfView(b.dataset.selfView));
-    $('spicyToggle').onclick=()=>{spicyOn=!spicyOn;$('spicyToggle').classList.toggle('on',spicyOn);$('spicyToggle').setAttribute('aria-pressed',String(spicyOn))};$('recordToggle').onclick=()=>{recordOn=!recordOn;$('recordToggle').classList.toggle('on',recordOn);$('recordToggle').setAttribute('aria-pressed',String(recordOn));$('recordConsent').disabled=!recordOn};
+    $('recordToggle').onclick=()=>{recordOn=!recordOn;$('recordToggle').classList.toggle('on',recordOn);$('recordToggle').setAttribute('aria-pressed',String(recordOn));$('recordConsent').disabled=!recordOn};
     $('startCall').onclick=()=>{if(recordOn&&!$('recordConsent').checked){showToast('녹화 동의 여부를 확인해 주세요.');return}startRound()};
     $('callDone').onclick=()=>completeQuestion('answered');$('callPass').onclick=skipQuestion;$('callEnd').onclick=endConfirm;
     $('callMic').onclick=()=>{if(!mediaStream?.getAudioTracks().length){showToast('설정 화면에서 마이크를 먼저 연결해 주세요.');return}if(micOn){stopKind('mic');$('callMic').classList.add('off')}else{mediaStream.getAudioTracks().forEach(t=>t.enabled=true);micOn=true;$('callMic').classList.remove('off');startMeter()}};$('callCam').onclick=()=>{if(!mediaStream?.getVideoTracks().length){showToast('설정 화면에서 카메라를 먼저 연결해 주세요.');return}if(selfViewMode!=='camera'||!cameraOn){selfViewMode='camera';mediaStream.getVideoTracks().forEach(t=>t.enabled=true);cameraOn=true;$('cameraDot').classList.add('on');$('cameraStatus').textContent='연결됨 · 미리보기 사용 가능';$('cameraToggle').textContent='끄기';$('cameraToggle').className='btn small primary';renderSelfView()}else{stopKind('camera')}};;
     $('downloadRecording').onclick=()=>{if(recordBlob)downloadBlob(recordBlob,'fan-call-'+new Date().toISOString().slice(0,10)+'.'+(recordBlob.type.includes('mp4')?'mp4':'webm'));else showToast('저장할 녹화본이 없어요.')};$('replayRecording').onclick=()=>{$('resultVideo').currentTime=0;$('resultVideo').play()};$('resultAgain').onclick=openSetup;$('resultHome').onclick=()=>{switchView('home');$('bottomNav').classList.remove('hidden')};
-    $('drawCard').onclick=drawParty;$('partyAnswered').onclick=partyResult;$('partyPass').onclick=()=>{if(!partyCurrent){showToast('먼저 질문 카드를 뽑아 주세요.');return}drawParty()};$('partyTimerToggle').onclick=()=>{$('partyTimerToggle').classList.toggle('on');$('partyTimerToggle').setAttribute('aria-pressed',$('partyTimerToggle').classList.contains('on'))};$('partySpicyToggle').onclick=()=>{$('partySpicyToggle').classList.toggle('on');$('partySpicyToggle').setAttribute('aria-pressed',$('partySpicyToggle').classList.contains('on'))};
+    $('drawCard').onclick=drawParty;$('partyAnswered').onclick=partyResult;$('partyPass').onclick=()=>{if(!partyCurrent){showToast('먼저 질문 카드를 뽑아 주세요.');return}drawParty()};$('partyTimerToggle').onclick=()=>{$('partyTimerToggle').classList.toggle('on');$('partyTimerToggle').setAttribute('aria-pressed',$('partyTimerToggle').classList.contains('on'))};
     $('addQuestion').onclick=addCustomQuestion;$('searchQuestions').oninput=renderLibrary;
     $('saveSettings').onclick=()=>{settings.nickname=$('settingsNickname').value.trim()||'팬';settings.callname=$('settingsCallname').value.trim()||settings.nickname;settings.idolGender=$('settingsIdolGender').value;settings.fanGender=$('settingsFanGender').value;settings.ageRelation=$('settingsAgeRelation').value;localStorage.setItem('fcs_settings',JSON.stringify(settings));$('nickname').value=settings.nickname;$('callname').value=settings.callname;$('idolGender').value=settings.idolGender;$('fanGender').value=settings.fanGender;$('ageRelation').value=settings.ageRelation;showToast('이름과 호칭 설정을 저장했어요!')};$('deleteAllRecords').onclick=()=>{openModal('<h3>모든 기록을 삭제할까요?</h3><p class="muted">플레이 기록과 브라우저에 저장된 녹화본을 모두 삭제해요. 이 작업은 되돌릴 수 없어요.</p><div class="modal-actions"><button class="btn dark" id="delCancel" style="flex:1">취소</button><button class="btn danger" id="delConfirm" style="flex:1">전체 삭제</button></div>');$('delCancel').onclick=closeModal;$('delConfirm').onclick=async()=>{localStorage.removeItem('fcs_records');try{const db=await openDB();await new Promise(res=>{const tx=db.transaction('clips','readwrite');tx.objectStore('clips').clear();tx.oncomplete=res})}catch(e){}closeModal();renderRecords();showToast('기록을 모두 삭제했어요.')}};
     $('topHelp').onclick=()=>{
-      openModal('<h3>FAN CALL SIM 이용 안내</h3><p class="muted">① <혼자 하기>와 <친구와 하기> 중 선택해요.<br>② 카메라·마이크는 필요한 경우 연결해요.<br>③ EASY는 90초 안에 자유롭게, HARD는 질문마다 6초 안에 답변을 하면 돼요.<br>④ 녹화본은 이 브라우저에서 합성·처리되며 저장 버튼으로 기기에 내려받을 수 있어요.</p><button class="btn primary full" id="helpClose">확인</button>');
+      openModal('<h3>FAN CALL SIM 이용 안내</h3><p class="muted">① <혼자 하기>와 <친구와 하기> 중 선택해요.<br>② 카메라·마이크는 필요한 경우 연결해요.<br>③ EASY는 90초 안에 자유롭게, HARD는 질문마다 7초 안에 답변을 하면 돼요.<br>④ 녹화본은 이 브라우저에서 합성·처리되며 저장 버튼으로 기기에 내려받을 수 있어요.</p><button class="btn primary full" id="helpClose">확인</button>');
       $('helpClose').onclick=closeModal;
     };
     // Delegate navigation clicks so buttons remain functional after view changes.
@@ -626,7 +626,7 @@
     $('callScreen').addEventListener('contextmenu',e=>e.preventDefault());
     $('recordConsent').disabled=false;
     // Restore local user preferences.
-    $('nickname').value=settings.nickname||'공주';$('callname').value=settings.callname||'공주야';$('idolGender').value=settings.idolGender||'unspecified';$('fanGender').value=settings.fanGender||'unspecified';$('ageRelation').value=settings.ageRelation||'unspecified';
+    $('nickname').value=settings.nickname||'입력하세요.';$('callname').value=settings.callname||'입력하세요.';$('idolGender').value=settings.idolGender||'unspecified';$('fanGender').value=settings.fanGender||'unspecified';$('ageRelation').value=settings.ageRelation||'unspecified';
     window.addEventListener('beforeunload',()=>{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());if(recordUrl)URL.revokeObjectURL(recordUrl);if(selfImageUrl)URL.revokeObjectURL(selfImageUrl)});
   })();
   </script>
