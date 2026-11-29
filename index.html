@@ -842,7 +842,31 @@ if(idolVideo){
       const selfX=w-220,selfY=170,selfW=174,selfH=232;
       if(selfViewMode==='image'&&selfImageUrl&&$('callSelfImage').complete&&$('callSelfImage').naturalWidth){ctx.save();ctx.beginPath();roundRect(ctx,selfX,selfY,selfW,selfH,22);ctx.clip();coverImage(ctx,$('callSelfImage'),selfX,selfY,selfW,selfH);ctx.restore();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;roundRect(ctx,selfX,selfY,selfW,selfH,22);ctx.stroke()}
       else if(selfViewMode==='camera'&&cameraOn&&$('callVideo').readyState>=2){ctx.save();ctx.beginPath();roundRect(ctx,selfX,selfY,selfW,selfH,22);ctx.clip();ctx.translate(selfX+selfW,selfY);ctx.scale(-1,1);coverImage(ctx,$('callVideo'),0,0,selfW,selfH);ctx.restore();ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=3;roundRect(ctx,selfX,selfY,selfW,selfH,22);ctx.stroke()}
-      const q=roundQuestions[questionIndex];if(q){
+      // 녹화 화면에도 내 예명 표시
+const showSelfPip =
+  (selfViewMode==='image' && !!selfImageUrl) ||
+  (selfViewMode==='camera' && cameraOn && !!mediaStream?.getVideoTracks().length);
+
+if(showSelfPip){
+  ctx.save();
+  ctx.font='800 16px Arial, sans-serif';
+  ctx.fillStyle='#fff';
+  ctx.textAlign='left';
+  ctx.textBaseline='alphabetic';
+  ctx.shadowColor='rgba(0,0,0,.9)';
+  ctx.shadowBlur=8;
+  ctx.shadowOffsetY=2;
+
+  ctx.fillText(
+    settings.nickname || 'YOU',
+    selfX+14,
+    selfY+selfH-10,
+    selfW-24
+  );
+
+  ctx.restore();
+}
+        const q=roundQuestions[questionIndex];if(q){
         const questionText=personalizeQuestion(q.q);
         ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
         let fontSize=43;ctx.font=`700 ${fontSize}px Arial`;
