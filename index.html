@@ -415,7 +415,7 @@
       const nickname = settings.nickname || '팬';
       const callname = settings.callname || nickname;
 
-      const idolPartner = idol === 'male' ? '여자친구' : fan === 'female' ? '남자친구' : '연인';
+      const idolPartner = idol === 'male' ? '여자친구' : idol === 'female' ? '남자친구' : '연인';
       const idolSpouse = idol === 'male' ? '남편' : idol === 'female' ? '아내' : '배우자';
       const fanPartner = fan === 'male' ? '남자친구' : fan === 'female' ? '여자친구' : '연인';
       const fanSpouse = fan === 'male' ? '남편' : fan === 'female' ? '아내' : '배우자';
