@@ -440,7 +440,7 @@
     let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"","callname":""}');
     settings={nickname:'',callname:'',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
     delete settings.idolCallname;
-    let currentView='home', idolImage=null, idolVideo=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,selectedMode='easy';
+    let currentView='home', idolImage=null, idolVideo=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=false,selectedMode='easy';
     let countdownSeconds=Math.min(60,Math.max(1,parseInt(localStorage.getItem('fcs_countdown_seconds')||'7',10)||7));
     let selfViewMode='camera',selfImageUrl=null;
     let audioCtx=null,analyser=null,micSource=null,meterRAF=null;
