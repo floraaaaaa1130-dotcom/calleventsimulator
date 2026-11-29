@@ -539,6 +539,47 @@
     function stopKind(kind){if(!mediaStream)return;if(kind==='camera'){mediaStream.getVideoTracks().forEach(t=>t.enabled=false);cameraOn=false;$('cameraDot').classList.remove('on');$('cameraStatus').textContent='꺼짐';$('cameraToggle').textContent='연결하기';$('cameraToggle').className='btn small dark';renderSelfView()}if(kind==='mic'){mediaStream.getAudioTracks().forEach(t=>t.enabled=false);micOn=false;$('micDot').classList.remove('on');$('micStatus').textContent='꺼짐';$('micToggle').textContent='연결하기';$('micToggle').className='btn small dark';stopMeter()}}
     function startMeter(){try{if(!mediaStream?.getAudioTracks().length)return;if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();analyser=audioCtx.createAnalyser();analyser.fftSize=512;micSource=audioCtx.createMediaStreamSource(new MediaStream([mediaStream.getAudioTracks()[0]]));micSource.connect(analyser);const data=new Uint8Array(analyser.frequencyBinCount);const tick=()=>{if(!micOn||!analyser)return;analyser.getByteTimeDomainData(data);let sum=0;for(let i=0;i<data.length;i++){const n=(data[i]-128)/128;sum+=n*n}const rms=Math.sqrt(sum/data.length);const val=Math.min(100,Math.round(rms*260));$('micMeter').style.width=val+'%';$('micLevel').textContent=val+'%';meterRAF=requestAnimationFrame(tick)};cancelAnimationFrame(meterRAF);tick()}catch(e){console.warn(e)}}
     function stopMeter(){cancelAnimationFrame(meterRAF);$('micMeter').style.width='0%';$('micLevel').textContent='0%';analyser=null}
+    function releaseMedia(){
+  if(mediaStream){
+    mediaStream.getTracks().forEach(track=>track.stop());
+    mediaStream=null;
+  }
+
+  cameraOn=false;
+  micOn=false;
+
+  stopMeter();
+
+  if(micSource){
+    micSource.disconnect();
+    micSource=null;
+  }
+
+  if(audioCtx&&audioCtx.state!=='closed'){
+    audioCtx.close().catch(()=>{});
+    audioCtx=null;
+  }
+
+  $('setupVideo').srcObject=null;
+  $('sourceVideo').srcObject=null;
+  $('callVideo').srcObject=null;
+
+  $('cameraDot').classList.remove('on');
+  $('micDot').classList.remove('on');
+
+  $('cameraStatus').textContent='연결 전 · 선택 사항';
+  $('micStatus').textContent='연결 전 · 선택 사항';
+
+  $('cameraToggle').textContent='연결하기';
+  $('cameraToggle').className='btn small dark';
+  $('micToggle').textContent='연결하기';
+  $('micToggle').className='btn small dark';
+
+  $('callCam').classList.add('off');
+  $('callMic').classList.add('off');
+
+  renderSelfView();
+}
     function updateSettings(){settings.nickname=$('nickname').value.trim()||'팬';settings.callname=$('callname').value.trim()||settings.nickname;settings.idolGender=$('idolGender').value;settings.fanGender=$('fanGender').value;settings.ageRelation=$('ageRelation').value;localStorage.setItem('fcs_settings',JSON.stringify(settings))}
     function chooseMode(mode){selectedMode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('selected',b.dataset.mode===mode))}
     function startRound(){
@@ -606,7 +647,12 @@
       if(roundActive)showQuestion();
     }
     function skipQuestion(){if(!roundActive)return;completeQuestion('passed')}
-    function finishRound(){if(!roundActive)return;if(questionIndex<roundQuestions.length&&roundQuestions[questionIndex]&&!roundResults.some(r=>r.question.id===roundQuestions[questionIndex].id)){roundResults.push({question:roundQuestions[questionIndex],status:'incomplete',start:Date.now()})}roundActive=false;clearInterval(roundTimer);clearHardClock();cancelAnimationFrame(drawRAF);if(recording&&recording.state!=='inactive'){recording.stop()}$('callEnding').classList.add('show');setTimeout(()=>{$('callScreen').classList.remove('show');$('callEnding').classList.remove('show');$('app').classList.remove('hidden');$('bottomNav').classList.add('hidden');showResult()},650)}
+    function finishRound(){if(!roundActive)return;if(questionIndex<roundQuestions.length&&roundQuestions[questionIndex]&&!roundResults.some(r=>r.question.id===roundQuestions[questionIndex].id)){roundResults.push({question:roundQuestions[questionIndex],status:'incomplete',start:Date.now()})}roundActive=false;clearInterval(roundTimer);clearHardClock();cancelAnimationFrame(drawRAF);if(recording&&recording.state!=='inactive'){
+  recording.addEventListener('stop',releaseMedia,{once:true});
+  recording.stop();
+}else{
+  releaseMedia();
+}$('callEnding').classList.add('show');setTimeout(()=>{$('callScreen').classList.remove('show');$('callEnding').classList.remove('show');$('app').classList.remove('hidden');$('bottomNav').classList.add('hidden');showResult()},650)}
     function endConfirm(){openModal(`<h3>영통을 종료할까요?</h3><p class="muted">90초가 끝나기 전에 종료하면 지금까지 진행한 내용으로 결과를 만들게요.</p><div class="modal-actions"><button class="btn dark" id="modalCancel" style="flex:1">계속하기</button><button class="btn danger" id="modalEnd" style="flex:1">종료하기</button></div>`);$('modalCancel').onclick=closeModal;$('modalEnd').onclick=()=>{closeModal();finishRound()}}
     function startCanvasDraw(){const canvas=$('recordCanvas');canvasCtx=canvas.getContext('2d');const draw=()=>{if(!roundActive)return;drawCanvasFrame();drawRAF=requestAnimationFrame(draw)};draw()}
     function drawCanvasOnce(){if(canvasCtx)drawCanvasFrame()}
