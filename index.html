@@ -67,7 +67,38 @@
     .camera-pip img{width:100%;height:100%;object-fit:cover;display:block}
     .mode-card{color:var(--text)}
     .self-image-preview{width:100%;aspect-ratio:16/9;object-fit:contain;background:#050607;border-radius:3px;margin-top:10px}
+    
+    /* 녹화 ON/OFF 버튼 크기 */
+#recordToggle {
+  width: 52px;
+  height: 30px;
+  flex: none;
+}
+
+#recordToggle::after {
+  width: 24px;
+  height: 24px;
+}
+
+#recordToggle.on::after {
+  transform: translateX(22px);
+}
+
+/* 녹화 동의 체크박스 크기 */
+#recordConsent {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-right: 4px;
+}
+
+/* 동의 안내 문구 */
+#recordConsent + .helper {
+  font-size: 11px;
+  line-height: 1.65;
+}    
   </style>
+  
 </head>
 <body>
   <div class="app" id="app">
