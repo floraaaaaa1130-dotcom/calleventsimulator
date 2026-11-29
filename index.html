@@ -300,7 +300,7 @@
     <div class="result-hero"><div class="eyebrow">ANSWERED QUESTIONS</div><div class="result-big" id="resultAnswered">0 / 0</div><div style="color:var(--green);font-size:12px;font-weight:800" id="resultPercent">0% 응답 완료</div></div>
     <div class="stats"><div class="stat"><b id="resultSuccess">0</b><small>답변 완료</small></div><div class="stat"><b id="resultMissed">0</b><small>패스 / 시간 초과</small></div><div class="stat"><b id="resultDuration">90초</b><small>플레이 시간</small></div></div>
     <button class="btn primary full" id="shareResultX" style="margin-top:14px">
-  𝕏 결과 X로 공유하기
+  𝕏 결과 공유하기
 </button>
     <div class="section-title">나의 영통 녹화본</div>
     <video id="resultVideo" class="record-player" controls playsinline></video>
@@ -940,10 +940,15 @@ if(showSelfPip){
 답변 완료 : ${$('resultAnswered').textContent}
 패스 / 시간초과 : ${$('resultMissed').textContent}
 플레이 시간 : ${$('resultDuration').textContent}
+
 ▼ 역팬싸 도전 ▼
 https://calleventsimulator.vercel.app/`;
 
-  window.open(shareUrl,'_blank','noopener,noreferrer');
+  const shareUrl =
+    'https://twitter.com/intent/tweet?text=' +
+    encodeURIComponent(shareText);
+
+  window.open(shareUrl, '_blank', 'noopener,noreferrer');
 };$('replayRecording').onclick=()=>{$('resultVideo').currentTime=0;$('resultVideo').play()};$('resultAgain').onclick=openSetup;$('resultHome').onclick=()=>{switchView('home');$('bottomNav').classList.remove('hidden')};
     $('drawCard').onclick=drawParty;$('partyAnswered').onclick=partyResult;$('partyPass').onclick=()=>{if(!partyCurrent){showToast('먼저 질문 카드를 뽑아 주세요.');return}drawParty()};$('partyTimerToggle').onclick=()=>{$('partyTimerToggle').classList.toggle('on');$('partyTimerToggle').setAttribute('aria-pressed',$('partyTimerToggle').classList.contains('on'))};
     $('addQuestion').onclick=addCustomQuestion;$('searchQuestions').oninput=renderLibrary;
