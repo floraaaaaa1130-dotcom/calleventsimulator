@@ -936,12 +936,13 @@ if(showSelfPip){
     $('callMic').onclick=()=>{if(!mediaStream?.getAudioTracks().length){showToast('설정 화면에서 마이크를 먼저 연결해 주세요.');return}if(micOn){stopKind('mic');$('callMic').classList.add('off')}else{mediaStream.getAudioTracks().forEach(t=>t.enabled=true);micOn=true;$('callMic').classList.remove('off');startMeter()}};$('callCam').onclick=()=>{if(!mediaStream?.getVideoTracks().length){showToast('설정 화면에서 카메라를 먼저 연결해 주세요.');return}if(selfViewMode!=='camera'||!cameraOn){selfViewMode='camera';mediaStream.getVideoTracks().forEach(t=>t.enabled=true);cameraOn=true;$('cameraDot').classList.add('on');$('cameraStatus').textContent='연결됨 · 미리보기 사용 가능';$('cameraToggle').textContent='끄기';$('cameraToggle').className='btn small primary';renderSelfView()}else{stopKind('camera')}};;
     $('downloadRecording').onclick=()=>{if(recordBlob)downloadBlob(recordBlob,'fan-call-'+new Date().toISOString().slice(0,10)+'.'+(recordBlob.type.includes('mp4')?'mp4':'webm'));else showToast('저장할 녹화본이 없어요.')};$('shareResultX').onclick=()=>{
   const shareText =
-`[ 영통 팬싸 시뮬레이터 ]
+`💞아이돌 영통 팬싸 시뮬레이터💞
+
 답변 완료 : ${$('resultAnswered').textContent}
 패스 / 시간초과 : ${$('resultMissed').textContent}
 플레이 시간 : ${$('resultDuration').textContent}
 
-▼ 역팬싸 도전 ▼
+▼ 최애 역팬싸 도전 ▼
 https://calleventsimulator.vercel.app/`;
 
   const shareUrl =
