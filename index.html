@@ -429,14 +429,11 @@
       }
 
       let fanSibling = '동생';
-      if (age === 'older') {
-        fanSibling = fanTitle !== callname ? fanTitle : '형제자매';
-      } else if (age === 'younger') {
-        fanSibling = idol === 'male' ? '남동생' : idol === 'female' ? '여동생' : '동생';
-      } else if (age === 'same') {
-        fanSibling = '친구';
+      if (age === 'same') {
+      fanSibling = '친구';
       } else {
-        fanSibling = idol === 'male' ? '남동생' : idol === 'female' ? '여동생' : '동생';
+      // age가 'older', 'younger'이거나 그 외의 경우 모두 동일하게 처리
+      fanSibling = idol === 'male' ? '남동생' : idol === 'female' ? '여동생' : '동생';
       }
 
       const lastChar = Array.from(callname).pop() || '';
