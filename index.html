@@ -299,6 +299,9 @@
     <div class="view-header"><div><div class="eyebrow">CALL COMPLETED</div><h2>영통 종료!</h2><p class="muted">오늘의 팬싸 기록을 확인해 봐.</p></div><span class="pill green">SAVED</span></div>
     <div class="result-hero"><div class="eyebrow">ANSWERED QUESTIONS</div><div class="result-big" id="resultAnswered">0 / 0</div><div style="color:var(--green);font-size:12px;font-weight:800" id="resultPercent">0% 응답 완료</div></div>
     <div class="stats"><div class="stat"><b id="resultSuccess">0</b><small>답변 완료</small></div><div class="stat"><b id="resultMissed">0</b><small>패스 / 시간 초과</small></div><div class="stat"><b id="resultDuration">90초</b><small>플레이 시간</small></div></div>
+    <button class="btn primary full" id="shareResultX" style="margin-top:14px">
+  𝕏 결과 X로 공유하기
+</button>
     <div class="section-title">나의 영통 녹화본</div>
     <video id="resultVideo" class="record-player" controls playsinline></video>
     <div class="grid2" style="margin-top:10px"><button class="btn primary" id="downloadRecording">녹화본 저장</button><button class="btn dark" id="replayRecording">다시 재생</button></div>
@@ -931,7 +934,17 @@ if(showSelfPip){
     $('startCall').onclick=()=>{if(recordOn&&!$('recordConsent').checked){showToast('녹화 동의 여부를 확인해 주세요.');return}startRound()};
     $('callDone').onclick=()=>completeQuestion('answered');$('callPass').onclick=skipQuestion;$('callEnd').onclick=endConfirm;
     $('callMic').onclick=()=>{if(!mediaStream?.getAudioTracks().length){showToast('설정 화면에서 마이크를 먼저 연결해 주세요.');return}if(micOn){stopKind('mic');$('callMic').classList.add('off')}else{mediaStream.getAudioTracks().forEach(t=>t.enabled=true);micOn=true;$('callMic').classList.remove('off');startMeter()}};$('callCam').onclick=()=>{if(!mediaStream?.getVideoTracks().length){showToast('설정 화면에서 카메라를 먼저 연결해 주세요.');return}if(selfViewMode!=='camera'||!cameraOn){selfViewMode='camera';mediaStream.getVideoTracks().forEach(t=>t.enabled=true);cameraOn=true;$('cameraDot').classList.add('on');$('cameraStatus').textContent='연결됨 · 미리보기 사용 가능';$('cameraToggle').textContent='끄기';$('cameraToggle').className='btn small primary';renderSelfView()}else{stopKind('camera')}};;
-    $('downloadRecording').onclick=()=>{if(recordBlob)downloadBlob(recordBlob,'fan-call-'+new Date().toISOString().slice(0,10)+'.'+(recordBlob.type.includes('mp4')?'mp4':'webm'));else showToast('저장할 녹화본이 없어요.')};$('replayRecording').onclick=()=>{$('resultVideo').currentTime=0;$('resultVideo').play()};$('resultAgain').onclick=openSetup;$('resultHome').onclick=()=>{switchView('home');$('bottomNav').classList.remove('hidden')};
+    $('downloadRecording').onclick=()=>{if(recordBlob)downloadBlob(recordBlob,'fan-call-'+new Date().toISOString().slice(0,10)+'.'+(recordBlob.type.includes('mp4')?'mp4':'webm'));else showToast('저장할 녹화본이 없어요.')};$('shareResultX').onclick=()=>{
+  const shareText =
+`[ 영통 팬싸 시뮬레이터 ]
+답변 완료 : ${$('resultAnswered').textContent}
+패스 / 시간초과 : ${$('resultMissed').textContent}
+플레이 시간 : ${$('resultDuration').textContent}
+▼ 역팬싸 도전 ▼
+https://calleventsimulator.vercel.app/`;
+
+  window.open(shareUrl,'_blank','noopener,noreferrer');
+};$('replayRecording').onclick=()=>{$('resultVideo').currentTime=0;$('resultVideo').play()};$('resultAgain').onclick=openSetup;$('resultHome').onclick=()=>{switchView('home');$('bottomNav').classList.remove('hidden')};
     $('drawCard').onclick=drawParty;$('partyAnswered').onclick=partyResult;$('partyPass').onclick=()=>{if(!partyCurrent){showToast('먼저 질문 카드를 뽑아 주세요.');return}drawParty()};$('partyTimerToggle').onclick=()=>{$('partyTimerToggle').classList.toggle('on');$('partyTimerToggle').setAttribute('aria-pressed',$('partyTimerToggle').classList.contains('on'))};
     $('addQuestion').onclick=addCustomQuestion;$('searchQuestions').oninput=renderLibrary;
     $('saveSettings').onclick=()=>{settings.nickname=$('settingsNickname').value.trim()||'팬';settings.callname=$('settingsCallname').value.trim()||settings.nickname;settings.idolGender=$('settingsIdolGender').value;settings.fanGender=$('settingsFanGender').value;settings.ageRelation=$('settingsAgeRelation').value;localStorage.setItem('fcs_settings',JSON.stringify(settings));$('nickname').value=settings.nickname;$('callname').value=settings.callname;$('idolGender').value=settings.idolGender;$('fanGender').value=settings.fanGender;$('ageRelation').value=settings.ageRelation;showToast('이름과 호칭 설정을 저장했어요!')};$('deleteAllRecords').onclick=()=>{openModal('<h3>모든 기록을 삭제할까요?</h3><p class="muted">플레이 기록과 브라우저에 저장된 녹화본을 모두 삭제해요. 이 작업은 되돌릴 수 없어요.</p><div class="modal-actions"><button class="btn dark" id="delCancel" style="flex:1">취소</button><button class="btn danger" id="delConfirm" style="flex:1">전체 삭제</button></div>');$('delCancel').onclick=closeModal;$('delConfirm').onclick=async()=>{localStorage.removeItem('fcs_records');try{const db=await openDB();await new Promise(res=>{const tx=db.transaction('clips','readwrite');tx.objectStore('clips').clear();tx.oncomplete=res})}catch(e){}closeModal();renderRecords();showToast('기록을 모두 삭제했어요.')}};
