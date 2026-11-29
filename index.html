@@ -155,8 +155,8 @@
           <label class="field-label" for="countdownSeconds">카운트다운 시간 (초)</label>
           <input class="input" id="countdownSeconds" type="number" min="1" max="60" step="1" value="7" inputmode="numeric" />
           <p class="inline-note">혼자 하기 HARD 모드와 친구 모드에 동일하게 적용됩니다. (1~60초)</p>
-          <div class="status-row"><div><div class="status-name">녹화 기능 사용</div><div class="status-sub">내 얼굴, 마이크, 질문이 표시된 화면을 녹화합니다.</div></div><button class="toggle on" id="recordToggle" aria-pressed="true"></button></div>
-          <label class="status-row" style="align-items:flex-start;cursor:pointer"><input type="checkbox" id="recordConsent" checked style="accent-color:var(--green);margin-top:2px"><span class="helper">녹화 기능을 켜면 내 카메라 영상과 마이크 음성, 시뮬레이터 화면이 함께 녹화되는 것에 동의합니다. 녹화본은 이 브라우저 안에서만 처리되며 직접 다운로드할 수 있습니다.</span></label>
+          <div class="status-row"><div><div class="status-name">녹화 기능 사용</div><div class="status-sub">내 얼굴, 마이크, 질문이 표시된 화면을 녹화합니다.</div></div><button class="toggle" id="recordToggle" aria-pressed="false"></button></div>
+          <label class="status-row" style="align-items:flex-start;cursor:pointer"><input type="checkbox" id="recordConsent" style="accent-color:var(--green);margin-top:2px"><span class="helper">녹화 기능을 켜면 내 카메라 영상과 마이크 음성, 시뮬레이터 화면이 함께 녹화되는 것에 동의합니다. 녹화본은 이 브라우저 안에서만 처리되며 직접 다운로드할 수 있습니다.</span></label>
         </div>
         <button class="btn primary full" id="startCall">영통 시작하기 <span>→</span></button>
         <button class="btn ghost full" style="margin-top:9px" id="backHome">메인으로 돌아가기</button>
@@ -371,7 +371,7 @@
     let settings=JSON.parse(localStorage.getItem('fcs_settings')||'{"nickname":"","callname":""}');
     settings={nickname:'',callname:'',idolGender:'unspecified',fanGender:'unspecified',ageRelation:'unspecified',...settings};
     delete settings.idolCallname;
-    let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=true,selectedMode='easy';
+    let currentView='home', idolImage=null,mediaStream=null,cameraOn=false,micOn=false,recordOn=false,selectedMode='easy';
     let countdownSeconds=Math.min(60,Math.max(1,parseInt(localStorage.getItem('fcs_countdown_seconds')||'7',10)||7));
     let selfViewMode='camera',selfImageUrl=null;
     let audioCtx=null,analyser=null,micSource=null,meterRAF=null;
@@ -700,7 +700,16 @@
     $('cameraToggle').onclick=()=>cameraOn?stopKind('camera'):ensureMedia('camera');$('micToggle').onclick=()=>micOn?stopKind('mic'):ensureMedia('mic');
     $('chooseSelfImage').onclick=()=>$('selfImageFile').click();$('selfImageFile').onchange=e=>{if(e.target.files&&e.target.files[0])setSelfImage(e.target.files[0]);e.target.value=''};$('clearSelfImage').onclick=clearSelfImage;
     document.querySelectorAll('[data-self-view]').forEach(b=>b.onclick=()=>chooseSelfView(b.dataset.selfView));
-    $('recordToggle').onclick=()=>{recordOn=!recordOn;$('recordToggle').classList.toggle('on',recordOn);$('recordToggle').setAttribute('aria-pressed',String(recordOn));$('recordConsent').disabled=!recordOn};
+    $('recordToggle').onclick=()=>{
+  recordOn=!recordOn;
+  $('recordToggle').classList.toggle('on',recordOn);
+  $('recordToggle').setAttribute('aria-pressed',String(recordOn));
+  $('recordConsent').disabled=!recordOn;
+
+  if(!recordOn){
+    $('recordConsent').checked=false;
+  }
+};
     $('startCall').onclick=()=>{if(recordOn&&!$('recordConsent').checked){showToast('녹화 동의 여부를 확인해 주세요.');return}startRound()};
     $('callDone').onclick=()=>completeQuestion('answered');$('callPass').onclick=skipQuestion;$('callEnd').onclick=endConfirm;
     $('callMic').onclick=()=>{if(!mediaStream?.getAudioTracks().length){showToast('설정 화면에서 마이크를 먼저 연결해 주세요.');return}if(micOn){stopKind('mic');$('callMic').classList.add('off')}else{mediaStream.getAudioTracks().forEach(t=>t.enabled=true);micOn=true;$('callMic').classList.remove('off');startMeter()}};$('callCam').onclick=()=>{if(!mediaStream?.getVideoTracks().length){showToast('설정 화면에서 카메라를 먼저 연결해 주세요.');return}if(selfViewMode!=='camera'||!cameraOn){selfViewMode='camera';mediaStream.getVideoTracks().forEach(t=>t.enabled=true);cameraOn=true;$('cameraDot').classList.add('on');$('cameraStatus').textContent='연결됨 · 미리보기 사용 가능';$('cameraToggle').textContent='끄기';$('cameraToggle').className='btn small primary';renderSelfView()}else{stopKind('camera')}};;
@@ -716,7 +725,7 @@
     $('bottomNav').addEventListener('click',e=>{const button=e.target.closest('.nav-item[data-view]');if(button)switchView(button.dataset.view)});
     $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
     $('callScreen').addEventListener('contextmenu',e=>e.preventDefault());
-    $('recordConsent').disabled=false;
+    $('recordConsent').disabled=!recordOn;
     $('countdownSeconds').onchange=e=>setCountdownSeconds(e.target.value);
     $('partyCountdownSeconds').onchange=e=>setCountdownSeconds(e.target.value);
     setCountdownSeconds(countdownSeconds);
